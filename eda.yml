@@ -1,0 +1,11 @@
+---
+- name: CAC Claro EDA
+  hosts: homelab10.example.local
+  gather_facts: false
+  collections:
+    - ansible.eda
+
+  tasks:
+  
+    - include_role:
+        name: config_eda

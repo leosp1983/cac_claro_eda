@@ -1,0 +1,30 @@
+---
+- name: COnfiguring project on EDA
+  infra.eda_configuration.project:
+    name: "{{ project_git.name }}"
+    description: "{{ description_project }}"
+    url: "{{ project_git.url }}"
+    credential: "{{ project_credential.name }}"
+    state: "{{ config_eda_estado }}"
+    eda_host: "{{ eda_host }}"
+    eda_username: "{{ eda_username }}"
+    eda_password: "{{ eda_password }}"
+    validate_certs: "{{ validate_certs }}"
+  register: edaproject
+
+- name: Waiting for sync
+  ansible.builtin.wait_for:
+    timeout: 5
+
+- name: Sync project on EDA
+  infra.eda_configuration.project_sync:
+    name: "{{ project_git.name }}"
+    wait: true
+    interval: 5
+    timeout: 60
+    eda_host: "{{ eda_host }}"
+    eda_username: "{{ eda_username }}"
+    eda_password: "{{ eda_password }}"
+    validate_certs: "{{ validate_certs }}"
+  when: (edaproject is change )
+  ignore_errors: true

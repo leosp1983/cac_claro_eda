@@ -1,0 +1,14 @@
+---
+- name: Create credential
+  ansible.builtin.import_tasks: projeto_backup_credentials.yml
+
+# - name: Create integration
+#   ansible.builtin.import_tasks: projeto_backup_integration.yml
+
+# - name: Create Project
+#   ansible.builtin.import_tasks: projeto_backup_project.yml
+
+# - name: Create Rulebooks
+#   ansible.builtin.import_tasks: projeto_backup_rulebook_activation.yml
+
+...

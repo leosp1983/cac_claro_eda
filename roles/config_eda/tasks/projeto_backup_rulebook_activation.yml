@@ -1,0 +1,21 @@
+---
+
+- name: Create eda rulebook activation
+  infra.eda_configuration.rulebook_activation:
+    eda_host: "{{ eda_host }}"
+    eda_username: "{{ eda_username }}"
+    eda_password: "{{ eda_password }}"
+    validate_certs: "{{ validate_certs }}"
+    restart_policy: always
+    name: "{{ item.name }}"
+    description: "{{ description_project }}"
+    project: "{{ project_git.name }}"
+    rulebook: "{{ item.rulebook }}"
+    decision_environment: "{{ item.decision_environment }}"
+    extra_vars:
+      provider: github
+      repo_url: "{{ project_git.url }}"
+    enabled: "{{ item.enabled }}"
+    awx_token: "{{ project_git.token }}"
+    state: "{{ item.state }}"
+  loop: "{{ project_rulebook_activation }}"
